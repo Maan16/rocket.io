@@ -1,0 +1,172 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Accessibility Base Styles ===== */
+@layer base {
+  /* Ensure focus is always visible — never remove outline */
+  *:focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary-600;
+  }
+
+  /* Ensure minimum touch target sizes per WCAG 2.5.5 */
+  button, a, input, select, textarea {
+    @apply min-h-[44px];
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-gray-900 bg-white;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+
+/* ===== High Contrast Mode ===== */
+.high-contrast {
+  --bg-primary: #000000;
+  --bg-secondary: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #ffff00;
+  --border-color: #ffffff;
+  --accent: #ffff00;
+}
+
+.high-contrast body,
+.high-contrast .bg-white {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+.high-contrast .text-gray-600,
+.high-contrast .text-gray-700,
+.high-contrast .text-gray-500 {
+  color: #e0e0e0 !important;
+}
+
+.high-contrast .bg-gray-50,
+.high-contrast .bg-gray-100 {
+  background-color: #1a1a1a !important;
+}
+
+.high-contrast .border,
+.high-contrast .border-gray-200,
+.high-contrast .border-gray-300 {
+  border-color: #ffffff !important;
+}
+
+.high-contrast button.bg-primary-600,
+.high-contrast .bg-primary-600 {
+  background-color: #ffff00 !important;
+  color: #000000 !important;
+  border: 2px solid #ffffff;
+}
+
+.high-contrast a {
+  color: #ffff00 !important;
+}
+
+/* ===== Screen Reader Only ===== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ===== Custom scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #64748b;
+}
+
+/* ===== Voice Recording Animation ===== */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+.recording-indicator::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(239, 68, 68, 0.4);
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+/* ===== Timer Warning ===== */
+@keyframes flash {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.timer-warning {
+  animation: flash 1s ease-in-out infinite;
+}
+
+/* ===== Accessible Form Elements ===== */
+.accessible-input {
+  @apply block w-full px-4 py-3 border-2 border-gray-300 rounded-lg text-gray-900
+         placeholder-gray-500 focus:border-primary-600 focus:ring-0
+         text-base leading-relaxed;
+}
+
+.accessible-btn {
+  @apply inline-flex items-center justify-center px-6 py-3 min-h-[48px]
+         font-semibold rounded-lg transition-all duration-150
+         focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2
+         disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.accessible-btn-primary {
+  @apply accessible-btn bg-primary-700 text-white hover:bg-primary-800
+         active:bg-primary-900 focus-visible:ring-primary-600;
+}
+
+.accessible-btn-secondary {
+  @apply accessible-btn bg-white text-primary-700 border-2 border-primary-700
+         hover:bg-primary-50 active:bg-primary-100 focus-visible:ring-primary-600;
+}
+
+.accessible-btn-danger {
+  @apply accessible-btn bg-red-600 text-white hover:bg-red-700
+         active:bg-red-800 focus-visible:ring-red-500;
+}
+
+/* ===== Card Styles ===== */
+.card {
+  @apply bg-white rounded-xl border border-gray-200 shadow-sm;
+}
+
+/* ===== Status Badges ===== */
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-medium;
+}
+.badge-green { @apply badge bg-green-100 text-green-800; }
+.badge-yellow { @apply badge bg-yellow-100 text-yellow-800; }
+.badge-red { @apply badge bg-red-100 text-red-800; }
+.badge-blue { @apply badge bg-blue-100 text-blue-800; }
+.badge-gray { @apply badge bg-gray-100 text-gray-700; }
