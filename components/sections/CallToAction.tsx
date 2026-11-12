@@ -39,6 +39,10 @@ export default function CallToAction({
             >
               Discuss Your Project <ArrowRight size={20} aria-hidden="true" />
             </Link>
+            <p className="mt-6 text-sm text-slate-500 font-body">
+              Or email us at{' '}
+              <span className="text-slate-300 font-medium select-all">hello@rocket.io</span>
+            </p>
           </div>
         </div>
       </div>

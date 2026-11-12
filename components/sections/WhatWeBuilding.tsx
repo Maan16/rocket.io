@@ -2,12 +2,12 @@ import Link from 'next/link'
 import { publishedProducts } from '@/data/products'
 
 const STATUS_COLORS: Record<string, string> = {
-  Discovery: 'bg-slate-100 text-slate-600',
-  Design: 'bg-blue-50 text-blue-700',
-  'In Development': 'bg-primary/10 text-primary',
-  'Internal Testing': 'bg-yellow-50 text-yellow-700',
-  'Private Beta': 'bg-purple-50 text-purple-700',
-  Live: 'bg-green-50 text-green-700',
+  Discovery: 'bg-slate-700 text-slate-300',
+  Design: 'bg-blue-900/60 text-blue-300',
+  'In Development': 'bg-primary/20 text-primary',
+  'Internal Testing': 'bg-yellow-900/40 text-yellow-300',
+  'Private Beta': 'bg-purple-900/40 text-purple-300',
+  Live: 'bg-green-900/40 text-green-300',
 }
 
 export default function WhatWeBuilding() {
@@ -19,7 +19,7 @@ export default function WhatWeBuilding() {
     <section
       aria-labelledby="building-heading"
       data-testid="product-updates-section"
-      className="section-padding bg-warm"
+      className="section-padding bg-navy"
     >
       <div className="container-max">
         <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
@@ -29,7 +29,7 @@ export default function WhatWeBuilding() {
             </p>
             <h2
               id="building-heading"
-              className="font-display font-bold text-navy text-3xl sm:text-4xl leading-tight"
+              className="font-display font-bold text-white text-3xl sm:text-4xl leading-tight"
             >
               What We&apos;re Building
             </h2>
@@ -44,32 +44,42 @@ export default function WhatWeBuilding() {
             <article
               key={product.slug}
               data-testid={`product-update-${product.slug}`}
-              className="bg-white rounded-2xl border border-border p-7 hover:shadow-md transition-shadow flex flex-col"
+              className="bg-white/5 border border-white/10 rounded-2xl p-7 hover:bg-white/8 hover:border-white/20 transition-all duration-200 flex flex-col"
             >
+              {/* Inline progress bar mockup */}
+              <div className="mb-5 h-1 w-full bg-white/10 rounded-full overflow-hidden" aria-hidden="true">
+                <div
+                  className="h-full rounded-full bg-primary"
+                  style={{ width: product.status === 'Live' ? '100%' : product.status === 'Private Beta' ? '85%' : product.status === 'Internal Testing' ? '70%' : product.status === 'In Development' ? '50%' : product.status === 'Design' ? '30%' : '15%' }}
+                />
+              </div>
+
               <div className="flex items-start justify-between gap-3 mb-4">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-widest text-slate2 font-body mb-1">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-slate-400 font-body mb-1">
                     {product.category}
                   </p>
-                  <h3 className="font-display font-bold text-navy text-xl">{product.name}</h3>
+                  <h3 className="font-display font-bold text-white text-xl">{product.name}</h3>
                 </div>
                 <span
-                  className={`shrink-0 text-xs font-body font-semibold px-2.5 py-1 rounded-full whitespace-nowrap ${STATUS_COLORS[product.status] ?? 'bg-warm text-navy'}`}
+                  className={`shrink-0 text-xs font-body font-semibold px-2.5 py-1 rounded-full whitespace-nowrap ${STATUS_COLORS[product.status] ?? 'bg-white/10 text-white'}`}
                 >
                   {product.status}
                 </span>
               </div>
-              <p className="font-body text-slate2 text-sm leading-relaxed mb-5 flex-1">
+
+              <p className="font-body text-slate-400 text-sm leading-relaxed mb-5 flex-1">
                 {product.description}
               </p>
+
               {product.currentMilestone && (
-                <div className="pt-4 border-t border-border">
-                  <p className="text-xs font-body text-slate2 mb-1">Current focus</p>
-                  <p className="text-sm font-body font-semibold text-navy">{product.currentMilestone}</p>
+                <div className="pt-4 border-t border-white/10">
+                  <p className="text-xs font-body text-slate-500 mb-1">Current focus</p>
+                  <p className="text-sm font-body font-semibold text-white">{product.currentMilestone}</p>
                 </div>
               )}
               {product.lastUpdated && (
-                <p className="text-xs font-body text-slate2 mt-3">
+                <p className="text-xs font-body text-slate-500 mt-3">
                   Updated {new Date(product.lastUpdated).toLocaleDateString('en-GB', { year: 'numeric', month: 'long' })}
                 </p>
               )}

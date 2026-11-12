@@ -1,11 +1,11 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
 
-const projects = [
-  { name: 'Client API v2', tag: 'Build', tagClass: 'text-primary bg-primary/10' },
-  { name: 'Nova Dashboard', tag: 'Review', tagClass: 'text-blue-600 bg-blue-50' },
-  { name: 'Onboarding Flow', tag: 'Live', tagClass: 'text-green-600 bg-green-50' },
-] as const
+const projects: { name: string; abbr: string; tag: string; tagClass: string; iconClass: string; dotClass: string }[] = [
+  { name: 'Workly Hour', abbr: 'WH', tag: 'Build', tagClass: 'text-primary bg-primary/10', iconClass: 'bg-primary/10 text-primary', dotClass: 'bg-primary' },
+  { name: 'FuturePath',  abbr: 'FP', tag: 'Review', tagClass: 'text-blue-600 bg-blue-50',  iconClass: 'bg-blue-50 text-blue-600',    dotClass: 'bg-blue-500' },
+  { name: 'ClientPath',  abbr: 'CP', tag: 'Live',   tagClass: 'text-green-600 bg-green-50', iconClass: 'bg-green-50 text-green-600',  dotClass: 'bg-green-500' },
+]
 
 const stats: { val: string; label: string; highlight?: boolean }[] = [
   { val: '3', label: 'Active' },
@@ -20,7 +20,7 @@ export default function Hero() {
       data-testid="home-hero"
       className="relative overflow-hidden bg-warm hero-grid"
     >
-      {/* Subtle orange glow — smaller and softer than before */}
+      {/* Subtle orange glow */}
       <div
         className="absolute -top-24 right-0 w-[480px] h-[480px] rounded-full pointer-events-none opacity-[0.14]"
         style={{ background: 'radial-gradient(circle, #F97316 0%, transparent 65%)' }}
@@ -38,12 +38,10 @@ export default function Hero() {
               Software · Products · Talent
             </p>
 
-            {/* Headline — tighter scale than before */}
             <h1 className="font-display font-bold text-navy leading-[1.1] text-[2rem] sm:text-[2.5rem] lg:text-[2.75rem] xl:text-[3.25rem]">
               We build software that helps businesses move forward.
             </h1>
 
-            {/* Supporting copy — shorter, punchier */}
             <p className="mt-5 text-base sm:text-[1.0625rem] text-slate2 font-body leading-relaxed">
               Rocket.io creates modern web, mobile and AI solutions for businesses, while building
               internal products and supporting emerging technology talent through real project work.
@@ -82,7 +80,6 @@ export default function Hero() {
 
           {/* ── Right: Dashboard visual ── */}
           <div aria-hidden="true" className="hidden lg:block">
-            {/* Outer wrapper: padding creates room for the floating cards */}
             <div className="relative mx-auto max-w-[400px] pt-10 pb-10 pl-8 pr-8">
 
               {/* ─ Main card: Active Projects ─ */}
@@ -105,8 +102,8 @@ export default function Hero() {
                       className="flex items-center justify-between py-2.5 border-b border-border/60 last:border-0"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-7 h-7 rounded-lg bg-warm border border-border flex items-center justify-center shrink-0">
-                          <div className="w-3 h-3 rounded-sm bg-slate2/20" />
+                        <div className={`w-7 h-7 rounded-lg ${proj.iconClass} flex items-center justify-center shrink-0`}>
+                          <span className="text-[9px] font-bold">{proj.abbr}</span>
                         </div>
                         <span className="text-sm font-medium font-body text-navy">{proj.name}</span>
                       </div>
@@ -161,7 +158,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* Gradient fade at bottom — smaller */}
+      {/* Gradient fade at bottom */}
       <div
         className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-warm to-transparent pointer-events-none"
         aria-hidden="true"

@@ -10,6 +10,7 @@ import PeopleSection from '@/components/sections/PeopleSection'
 import TestimonialsSection from '@/components/sections/TestimonialsSection'
 import AboutSection from '@/components/sections/AboutSection'
 import CallToAction from '@/components/sections/CallToAction'
+import TechStripSection from '@/components/sections/TechStripSection'
 
 export const metadata: Metadata = {
   title: `${siteConfig.name} — ${siteConfig.tagline}`,
@@ -21,6 +22,7 @@ export default function HomePage() {
     <>
       <Hero />
       <CompanyPillars />
+      <TechStripSection />
       <HomeServices />
       <FeaturedWorkProducts />
       <WhatWeBuilding />
